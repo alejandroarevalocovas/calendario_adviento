@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { CASILLAS, type Casilla } from '../data/layout'
+import { ADORNO, CASILLAS, type Casilla } from '../data/layout'
 import { diaPorNumero } from '../lib/contenido'
 import { estaDesbloqueado } from '../lib/fecha'
 import { Icono } from '../lib/iconos'
-import { Gift, Ticket } from 'lucide-react'
+import { Gift, Sparkles, Ticket } from 'lucide-react'
 
 type Props = {
   t: number
@@ -31,6 +31,9 @@ export default function Calendario({ t, hoy, abiertos, rascados, abriendo, alToc
           alTocar={() => alTocar(c.dia)}
         />
       ))}
+      <div className="adorno" style={{ gridColumn: ADORNO.col, gridRow: ADORNO.fila }} aria-hidden>
+        <Sparkles size={30} strokeWidth={1.6} />
+      </div>
     </div>
   )
 }

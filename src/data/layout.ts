@@ -18,9 +18,13 @@ export const CASILLAS: Casilla[] = [
   c(25, 1, 5, 3, 2, 'enorme'), c(8, 4, 5),
   c(2, 4, 6),
   c(10, 1, 7), c(20, 2, 7, 2, 1, 'mediano'), c(5, 4, 7),
-  c(24, 1, 8, 2, 2, 'grande'), c(15, 3, 8), c(12, 4, 8, 1, 2, 'mediano'),
+  c(24, 1, 8, 2, 2, 'grande'), c(15, 3, 8), c(12, 4, 8),
   c(21, 3, 9),
+  // (4, 9) queda libre: ahí va un adorno decorativo
   c(17, 1, 10), c(23, 2, 10), c(7, 3, 10), c(14, 4, 10),
 ]
+
+// Hueco de la cuadrícula sin día, decorado con una estrella
+export const ADORNO = { col: 4, fila: 9 }
 
 export const esEspecial = (dia: number) => CASILLAS.find((x) => x.dia === dia)!.tamano !== 'normal'

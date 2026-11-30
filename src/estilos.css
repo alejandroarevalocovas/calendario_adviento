@@ -972,3 +972,19 @@ h1 .t2 {
   font-size: 0.75rem;
   opacity: 0.5;
 }
+
+/* Hueco decorativo de la cuadrícula */
+.adorno {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radio);
+  border: 2px dashed color-mix(in srgb, var(--acento) 45%, transparent);
+  color: var(--acento);
+}
+.adorno svg {
+  animation: centelleo 2.8s ease-in-out infinite;
+}
+@keyframes centelleo {
+  0%, 100% { opacity: 0.55; transform: scale(0.9) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.08) rotate(8deg); }
+}
