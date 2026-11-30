@@ -2,7 +2,17 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// Fecha y hora de compilación (hora de Madrid), visible al final de Ajustes
+const VERSION = new Date().toLocaleString('es-ES', {
+  timeZone: 'Europe/Madrid',
+  day: 'numeric',
+  month: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
+})
+
 export default defineConfig({
+  define: { __VERSION__: JSON.stringify(VERSION) },
   base: '/calendario_adviento/',
   plugins: [
     react(),

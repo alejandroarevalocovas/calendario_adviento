@@ -109,6 +109,7 @@ export default function Ajustes(p: Props) {
           </button>
           {aviso && <p className="aviso">{aviso}</p>}
         </details>
+        <p className="version">Versión {__VERSION__}</p>
       </div>
     </div>
   )

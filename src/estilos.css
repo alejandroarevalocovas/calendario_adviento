@@ -965,3 +965,10 @@ h1 .t2 {
   color: var(--acento);
   margin-top: 8px;
 }
+
+.version {
+  margin: 18px 0 4px;
+  text-align: center;
+  font-size: 0.75rem;
+  opacity: 0.5;
+}
