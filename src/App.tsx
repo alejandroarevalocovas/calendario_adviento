@@ -71,16 +71,18 @@ export default function App() {
     return () => document.removeEventListener('visibilitychange', vis)
   }, [])
 
-  // iOS solo deja sonar audio tras un toque: si la música estaba activada, arranca con el primer toque
+  // Los navegadores solo dejan sonar audio tras un toque "de verdad" (al levantar el dedo, no al
+  // pulsar). Si la música está activada, cada toque comprueba que suene: así arranca al entrar
+  // y también se recupera si el iPhone la paró al volver de segundo plano.
   useEffect(() => {
     musica.alCambiar = (i) => actualizar((e) => ({ ...e, cancion: i }))
-    if (!estado.musica || musica.sonando) return
-    const arrancar = () => {
-      if (estadoRef.current.musica && !musica.sonando) musica.tocar(estadoRef.current.cancion)
+    const asegurar = () => {
+      if (estadoRef.current.musica && !musica.activa) musica.asegurar(estadoRef.current.cancion)
     }
-    window.addEventListener('pointerdown', arrancar, { once: true })
-    return () => window.removeEventListener('pointerdown', arrancar)
-  }, [estado.musica, actualizar])
+    const eventos = ['pointerup', 'touchend', 'click', 'keydown'] as const
+    eventos.forEach((ev) => window.addEventListener(ev, asegurar, true))
+    return () => eventos.forEach((ev) => window.removeEventListener(ev, asegurar, true))
+  }, [actualizar])
 
   // Tema en <html> para que se aplique a todo
   useEffect(() => {

@@ -186,6 +186,20 @@ class CajaDeMusica {
     if (this.sonando) this.ctx?.resume()
   }
 
+  /** ¿Está sonando de verdad? (iOS puede dejar el audio parado hasta un toque) */
+  get activa() {
+    return this.sonando && this.ctx?.state === 'running'
+  }
+
+  /**
+   * Llamar en cada toque del usuario si la música está activada:
+   * arranca la canción o despierta el audio si iOS lo dejó en pausa.
+   */
+  asegurar(cancion: number) {
+    if (!this.sonando) this.tocar(cancion)
+    else if (this.ctx && this.ctx.state !== 'running') this.ctx.resume()
+  }
+
   /** Pequeño "tilín" al abrir una puerta */
   tilin() {
     if (!this.ctx) return
