@@ -69,6 +69,18 @@ function leerLocal(): Estado | null {
   }
 }
 
+/**
+ * Corrección puntual: el vale del día 6 se usó el jueves 17 de diciembre, pero se marcó más tarde.
+ * Solo toca canjes hechos del 18 al 20 (hora de Madrid); si se deshace y se canjea después, se respeta.
+ */
+function corregirCanjes(e: Estado): Estado {
+  const f = e.canjeados[6]
+  if (!f) return e
+  const t = Date.parse(f)
+  if (t < Date.parse('2026-12-17T23:00:00Z') || t >= Date.parse('2026-12-20T23:00:00Z')) return e
+  return { ...e, canjeados: { ...e.canjeados, 6: '2026-12-17T20:00:00.000Z' } }
+}
+
 /** Une dos estados quedándose con todo lo que haya en cualquiera de los dos */
 function fusionar(a: Estado | null, b: Estado | null): Estado {
   if (!a && !b) return INICIAL
@@ -106,7 +118,7 @@ export function useEstado() {
     navigator.storage?.persist?.().catch(() => {})
     leerDB().then((db) => {
       setEstado((actual) => {
-        const f = fusionar(actual, db)
+        const f = corregirCanjes(fusionar(actual, db))
         guardar(f)
         return f
       })
