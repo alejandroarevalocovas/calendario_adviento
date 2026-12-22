@@ -70,15 +70,27 @@ function leerLocal(): Estado | null {
 }
 
 /**
- * Corrección puntual: el vale del día 6 se usó el jueves 17 de diciembre, pero se marcó más tarde.
- * Solo toca canjes hechos del 18 al 20 (hora de Madrid); si se deshace y se canjea después, se respeta.
+ * Correcciones puntuales de fechas de canje (vales usados un día y marcados otro).
+ * Solo tocan canjes hechos dentro de la ventana indicada (hora de Madrid); si se deshace
+ * y se vuelve a canjear más tarde, se respeta la fecha nueva.
  */
+const CORRECCIONES: { dia: number; desde: string; hasta: string; fecha: string }[] = [
+  // Hoy mandas tú: usado el jueves 17
+  { dia: 6, desde: '2026-12-17T23:00:00Z', hasta: '2026-12-20T23:00:00Z', fecha: '2026-12-17T20:00:00.000Z' },
+  // Cine: usado el domingo 20
+  { dia: 13, desde: '2026-12-12T23:00:00Z', hasta: '2026-12-22T23:00:00Z', fecha: '2026-12-20T20:00:00.000Z' },
+]
+
 function corregirCanjes(e: Estado): Estado {
-  const f = e.canjeados[6]
-  if (!f) return e
-  const t = Date.parse(f)
-  if (t < Date.parse('2026-12-17T23:00:00Z') || t >= Date.parse('2026-12-20T23:00:00Z')) return e
-  return { ...e, canjeados: { ...e.canjeados, 6: '2026-12-17T20:00:00.000Z' } }
+  let canjeados = e.canjeados
+  for (const c of CORRECCIONES) {
+    const f = canjeados[c.dia]
+    if (!f || f === c.fecha) continue
+    const t = Date.parse(f)
+    if (t < Date.parse(c.desde) || t >= Date.parse(c.hasta)) continue
+    canjeados = { ...canjeados, [c.dia]: c.fecha }
+  }
+  return canjeados === e.canjeados ? e : { ...e, canjeados }
 }
 
 /** Une dos estados quedándose con todo lo que haya en cualquiera de los dos */
