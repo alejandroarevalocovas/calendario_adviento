@@ -542,6 +542,9 @@ h1 .t2 {
   font-weight: 600;
   font-size: 17px;
 }
+.premio-pista svg {
+  flex-shrink: 0;
+}
 .rasca {
   position: absolute;
   inset: 0;
